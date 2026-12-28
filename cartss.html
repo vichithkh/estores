@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cart | Estore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kdam+Thmor+Pro&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    #cart-table, #invoice {
+      width: 100%;
+      margin-top: 30px;
+      background: #fff;
+      border-collapse: collapse;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 15px;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    .btn {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 10px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .btn-checkout {
+      background-color: #28a745;
+      color: white;
+    }
+    .btn-clear {
+      background-color: #dc3545;
+      color: white;
+    }
+    .btn-back {
+      background-color: #bc228e;
+      color: white;
+    }
+    .total {
+      margin-top: 20px;
+      font-size: 20px;
+      text-align: left;
+    }
+    #invoice {
+      display: none;
+      padding: 20px;
+    }
+    #invoice h2 {
+      text-align: center;
+    }
+    .empty-cart {
+      text-align: center;
+      font-size: 20px;
+      color: #777;
+      margin-top: 50px;
+    }
+    .Qr-code{
+      align-items: center;
+      width: 100px;
+      height: 100px;
+    }
+    .kdam-thmor-pro-regular {
+  font-family: "Kdam Thmor Pro", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+  </style>
+</head>
+<body>
+
+  <h1 style="font-family:Kdam Thmor Pro,sans-serif ;">🛒 កន្រ្តកដាក់អីវ៉ាន់របស់អ្នក</h1>
+
+  <table id="cart-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Product</th>
+        <th>Price ($)</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Dynamic Content -->
+    </tbody>
+  </table>
+
+  <div class="total" id="cart-total">Total: $0.00</div>
+
+  <div style="text-align:center;">
+    <button class="btn btn-checkout" onclick="checkout()">Checkout</button>
+    <button class="btn btn-clear" onclick="clearCart()">Clear Cart</button>
+    <a href="Catagori.html">
+    <button class="btn btn-back" onclick="clearCart()">back</button>
+    </a>
+  </div>
+
+  <div id="empty-cart" class="empty-cart" style="display: none;">
+    Your cart is empty 🛍️
+  </div>
+
+  <!-- Invoice Section -->
+  <div id="invoice">
+    <h2 style="font-family:Kdam Thmor Pro,sans-serif ;">🧾 វិក្ក័យបត្រ</h2>
+    <p><strong>Date:</strong> <span id="invoice-date"></span></p>
+    <table id="invoice-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Product</th>
+          <th>Price ($)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Invoice details -->
+      </tbody>
+    </table>
+    <div class="total" id="invoice-total" ></div>
+    <img src="assets/img/QR.jpg" alt="QR Code" style="width: 150px; height: auto; margin-top: 100px;text-align: right;">
+  </div>
+
+  <script>
+    function loadCart() {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      let cartTable = document.querySelector("#cart-table tbody");
+      let cartTotal = document.getElementById("cart-total");
+      let emptyCart = document.getElementById("empty-cart");
+
+      cartTable.innerHTML = '';
+      let total = 0;
+
+      if(cart.length === 0){
+        document.getElementById('cart-table').style.display = 'none';
+        cartTotal.style.display = 'none';
+        emptyCart.style.display = 'block';
+        return;
+      }
+
+      cart.forEach((item, index) => {
+        let row = `<tr>
+          <td>${index + 1}</td>
+          <td>${item.name}</td>
+          <td>${item.price.toFixed(2)}</td>
+          <td><button class="btn btn-clear" onclick="removeItem(${index})">Remove</button></td>
+        </tr>`;
+        cartTable.innerHTML += row;
+        total += item.price;
+      });
+
+      cartTotal.innerHTML = `Total: $${total.toFixed(2)}`;
+    }
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      loadCart();
+    }
+
+    function clearCart() {
+      localStorage.removeItem('cart');
+      loadCart();
+    }
+
+    function checkout() {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      if(cart.length === 0) {
+        alert("Cart is empty!");
+        return;
+      }
+      
+      // Hide cart
+      document.getElementById('cart-table').style.display = 'none';
+      document.getElementById('cart-total').style.display = 'none';
+      document.querySelector('.btn-checkout').style.display = 'none';
+      document.querySelector('.btn-clear').style.display = 'none';
+      document.getElementById('empty-cart').style.display = 'none';
+
+      // Show Invoice
+      document.getElementById('invoice').style.display = 'block';
+
+      // Set Date
+      document.getElementById('invoice-date').textContent = new Date().toLocaleDateString();
+
+      // Fill Invoice Table
+      let invoiceTable = document.querySelector("#invoice-table tbody");
+      invoiceTable.innerHTML = '';
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        let row = `<tr>
+          <td>${index + 1}</td>
+          <td>${item.name}</td>
+          <td>${item.price.toFixed(2)}</td>
+        </tr>`;
+        invoiceTable.innerHTML += row;
+        total += item.price;
+      });
+
+      document.getElementById('invoice-total').innerHTML = `Total: $${total.toFixed(2)}`;
+
+      // Clear Cart Data
+      localStorage.removeItem('cart');
+    }
+
+    window.onload = loadCart;
+  </script>
+
+</body>
+</html>

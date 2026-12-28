@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sign In Form</title>
+<style>
+  body {
+    font-family: sans-serif;
+    background-image: url(''); /* Replace with your image URL */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  .signin-container {
+    background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent white background for the form */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    text-align: center;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+    text-align: left;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 5px;
+    color: #555;
+    font-weight: bold;
+  }
+
+  input[type="email"],
+  input[type="password"] {
+    width: calc(100% - 22px); /* Adjust for padding */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+
+  .signin-button {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .signin-button:hover {
+    background-color: #0056b3;
+  }
+
+  .error-message {
+    color: red;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="signin-container">
+    <h2>Sign In</h2>
+    <form id="signinForm">
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+      <button type="button" class="signin-button" onclick="validateForm()">Sign In</button>
+      <div id="errorMessage" class="error-message"></div>
+    </form>
+  </div>
+
+  <script>
+    function validateForm() {
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const errorMessageDiv = document.getElementById('errorMessage');
+      let isValid = true;
+      errorMessageDiv.textContent = ''; // Clear previous error messages
+
+      if (!emailInput.value.trim()) {
+        errorMessageDiv.textContent = 'Please enter your email.';
+        isValid = false;
+      } else if (!isValidEmail(emailInput.value.trim())) {
+        errorMessageDiv.textContent = 'Please enter a valid email address.';
+        isValid = false;
+      }
+
+      if (!passwordInput.value.trim()) {
+        errorMessageDiv.textContent = errorMessageDiv.textContent + (errorMessageDiv.textContent ? '<br>' : '') + 'Please enter your password.';
+        isValid = false;
+      }
+
+      if (isValid) {
+        // In a real application, you would send this data to a server for authentication
+        alert(`Signing in with Email: ${emailInput.value}, Password: ${passwordInput.value}`);
+        // You would typically use fetch or XMLHttpRequest here to send data to a server
+      }
+    }
+
+    function isValidEmail(email) {
+      // Basic email validation regex
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(email);
+    }
+  </script>
+
+</body>
+</html>

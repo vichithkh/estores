@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sign In Form Button</title>
+<style>
+  body {
+    font-family: sans-serif;
+    background-color: #a12a2a; /* Light grey background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  .form-container {
+    background-color: #5f22d7;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    text-align: center;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 5px;
+    color: #000000;
+    text-align: left;
+  }
+
+  input[type="email"],
+  input[type="password"] {
+    width: calc(100% - 22px);
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+
+  .sign-in-button {
+    background-color: #007bff; /* Blue button */
+    color: rgb(91, 25, 182);
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    width: 100%;
+  }
+
+  .sign-in-button:hover {
+    background-color: #0056b3;
+  }
+</style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Sign In</h2>
+    <form id="signInForm">
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+      <button type="button" class="sign-in-button" onclick="signIn()">Sign In</button>
+    </form>
+  </div>
+
+  <script>
+    function signIn() {
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const email = emailInput.value;
+      const password = passwordInput.value;
+
+      // Basic validation (you should implement more robust validation)
+      if (!email) {
+        alert('Please enter your email.');
+        return;
+      }
+      if (!password) {
+        alert('Please enter your password.');
+        return;
+      }
+
+      // In a real application, you would send this data to a server for authentication
+      console.log('Email:', email);
+      console.log('Password:', password);
+      alert('Attempting to sign in with provided credentials.');
+
+      // You can add your actual sign-in logic here, such as:
+      // fetch('/api/login', {
+      //   method: 'POST',
+      //   headers: {
+      //     'Content-Type': 'application/json',
+      //   },
+      //   body: JSON.stringify({ email, password }),
+      // })
+      // .then(response => response.json())
+      // .then(data => {
+      //   if (data.success) {
+      //     // Redirect to a dashboard or another page
+      //     window.location.href = '/dashboard';
+      //   } else {
+      //     alert('Sign in failed: ' + data.message);
+      //   }
+      // })
+      // .catch(error => {
+      //   console.error('Error:', error);
+      //   alert('An error occurred during sign in.');
+      // });
+
+      // For this example, we'll just clear the form
+      document.getElementById('signInForm').reset();
+    }
+  </script>
+
+</body>
+</html>
